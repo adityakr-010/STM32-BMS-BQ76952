@@ -93,7 +93,7 @@ The custom PCB integrates battery monitoring, power-path control, sensing, commu
 
 **Full-resolution layers** · [Layer view 1](assets/images/copper_1.png) · [Layer view 2](assets/images/copper_2.png) · [Layer view 3](assets/images/copper_3.png) · [Layer view 4](assets/images/copper_4.png)
 
-[KiCad project](hardware/R4/R4.kicad_pro) · [PCB layout](hardware/R4/R4.kicad_pcb) · [Bill of materials](hardware/R4.7-50E-BOM.csv) · [Protection hold list](hardware/R4.7-External-Protection-HOLD.csv)
+[KiCad project](hardware/R4/R4.kicad_pro) · [PCB layout](hardware/R4/R4.kicad_pcb) · [Bill of materials](hardware/R4.7-50E-BOM.csv)
 
 ### PCB Verification
 
