@@ -45,8 +45,7 @@ The firmware incorporates experimentally derived battery parameters and computat
 | CAN bitrate                                | 500 kbit/s           |
 | PCB dimensions                             | 96 × 68 mm           |
 | PCB stack-up                               | 4 layers             |
-| Firmware release | [v5 for R4.7](firmware/README.md) |
-| Firmware language                          | C11                  |
+| Firmware language                          | C++                  |
 
 ## 2. System Architecture
 
