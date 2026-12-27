@@ -252,7 +252,6 @@ Short-horizon adiabatic temperature-rise approximation
 
 The [temperature sweep](firmware/tools/sop_sweep.c) holds each cell at the 23 °C calibration voltage for 50% SOC and varies all three temperature inputs together. Both advisory limits reach zero at 38 °C. The [CSV](firmware/evidence/sop_sweep.csv) contains both synthetic sweeps.
 
-Pack-level thermal behaviour and SOP prediction accuracy remain subject to physical validation.
 
 ## 8. Battery Characterization
 
