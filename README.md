@@ -4,9 +4,9 @@ An end-to-end Battery Management System (BMS) designed for a 4S1P lithium-ion ba
 
 The firmware incorporates experimentally derived battery parameters and computationally efficient estimation algorithms suitable for resource-constrained microcontrollers.
 
-[![KiCad 3D render of the populated R4.7 four-layer BMS board](assets/images/pcb_render.png)](assets/images/pcb_render.png)
-
 [Hardware](hardware/R4/) · [Firmware](firmware/src/) · [SOC replay results](#soc-validation-results) · [Build and test](#13-build-and-testing)
+
+[![KiCad 3D render of the populated R4.7 four-layer BMS board](assets/images/pcb_render.png)](assets/images/pcb_render.png)
 
 ## Key Features
 
