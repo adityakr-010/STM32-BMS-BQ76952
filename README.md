@@ -1,12 +1,10 @@
 # 4S Lithium-Ion Battery Management System
 
-**Custom PCB | STM32L452 | BQ76952 | Embedded C | EKF | SOC/SOH/SOP | CAN**
-
-[![KiCad 3D render of the populated R4.7 four-layer BMS board](assets/images/pcb_render.png)](assets/images/pcb_render.png)
-
 An end-to-end Battery Management System (BMS) designed for a 4S1P lithium-ion battery pack using Samsung INR21700-50E cells. The project integrates custom PCB design, battery protection, bare-metal embedded firmware, model-based battery state estimation, predictive thermal management, cell balancing and CAN communication.
 
 The firmware incorporates experimentally derived battery parameters and computationally efficient estimation algorithms suitable for resource-constrained microcontrollers.
+
+[![KiCad 3D render of the populated R4.7 four-layer BMS board](assets/images/pcb_render.png)](assets/images/pcb_render.png)
 
 [Hardware](hardware/R4/) · [Firmware](firmware/src/) · [SOC replay results](#soc-validation-results) · [Build and test](#13-build-and-testing)
 
