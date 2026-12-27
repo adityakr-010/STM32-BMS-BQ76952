@@ -1,0 +1,66 @@
+rm -rf build
+mkdir -p build
+cc -std=c11 -Isrc -Wall -Wextra -Werror -O2 -DBENCH=1 src/bms.c src/afe.c test/test.c -o build/test
+./build/test
+faults, latches, 50E current cap, timing and clock rollover OK
+1h discharge SOC 119/1000
+Learned capacity 4900 mAh
+SOC, SOH, SOP and step resistance OK
+Partial discharge capacity 4800 mAh
+After partial charge 4725 mAh
+single-cell balancing, physical channel 16, cooldown OK
+BQ transaction model, config corruption, NACK and interlocks OK
+cc -std=c11 -Isrc -Wall -Wextra -Werror -O2 -DBENCH=0 src/bms.c src/afe.c test/test.c -o build/test-safe
+./build/test-safe
+faults, latches, 50E current cap, timing and clock rollover OK
+1h discharge SOC 119/1000
+Learned capacity 4900 mAh
+SOC, SOH, SOP and step resistance OK
+Partial discharge capacity 4800 mAh
+After partial charge 4725 mAh
+single-cell balancing, physical channel 16, cooldown OK
+BQ transaction model, config corruption, NACK and interlocks OK
+python3 test/tools_test.py
+Calibration fit, reversed sign rejection and SWD decoder OK
+CAN signs, capacity, unknown values and bad length OK
+python3 -m ziglang cc -target thumb-freestanding-eabihf -mcpu=cortex_m4 -std=c11 -Isrc -Wall -Wextra -Werror -fno-inline -fno-lto -g -Os -ffreestanding -fno-builtin -ffunction-sections -fdata-sections -nostdlib -Wl,--gc-sections -T l452.ld -DBENCH=0 src/bms.c src/afe.c src/app.c src/stm32.c src/start.c -o build/monitor.elf
+python3 tools/image.py build/monitor.elf
+python3 -m ziglang cc -target thumb-freestanding-eabihf -mcpu=cortex_m4 -std=c11 -Isrc -Wall -Wextra -Werror -fno-inline -fno-lto -g -Os -ffreestanding -fno-builtin -ffunction-sections -fdata-sections -nostdlib -Wl,--gc-sections -T l452.ld -DBENCH=1 src/bms.c src/afe.c src/app.c src/stm32.c src/start.c -o build/bench.elf
+python3 tools/image.py build/bench.elf
+cc -std=c11 -Isrc -Wall -Wextra -Werror -DBENCH=1 -O1 -g -fsanitize=undefined,address -fno-sanitize-recover=all -no-pie src/bms.c src/afe.c test/test.c -o build/sanitized
+./build/sanitized
+faults, latches, 50E current cap, timing and clock rollover OK
+1h discharge SOC 119/1000
+Learned capacity 4900 mAh
+SOC, SOH, SOP and step resistance OK
+Partial discharge capacity 4800 mAh
+After partial charge 4725 mAh
+single-cell balancing, physical channel 16, cooldown OK
+BQ transaction model, config corruption, NACK and interlocks OK
+python3 -u test/arm.py
+monitor ov OK, modeled off request after 76 ms
+monitor uv OK, modeled off request after 76 ms
+monitor io OK, modeled off request after 67 ms
+monitor hot OK, modeled off request after 76 ms
+monitor stop OK, modeled off request after 1 ms
+monitor reset OK, modeled off request after 67 ms
+monitor stale OK, modeled off request after 347 ms
+monitor pf OK, modeled off request after 76 ms
+monitor occ OK, modeled off request after 76 ms
+monitor ocd OK, modeled off request after 76 ms
+bench ov OK, modeled off request after 47 ms
+bench uv OK, modeled off request after 47 ms
+bench io OK, modeled off request after 38 ms
+bench hot OK, modeled off request after 47 ms
+bench stop OK, modeled off request after 0 ms
+bench reset OK, modeled off request after 38 ms
+bench stale OK, modeled off request after 318 ms
+bench pf OK, modeled off request after 47 ms
+bench occ OK, modeled off request after 47 ms
+bench ocd OK, modeled off request after 47 ms
+bench timeout OK, modeled off request after 352 ms
+python3 test/port.py
+monitor HSE setup register model passed
+monitor HSI fallback setup register model passed
+bench HSE setup register model passed
+bench HSI fallback setup register model passed

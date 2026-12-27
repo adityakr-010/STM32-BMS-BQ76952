@@ -1,0 +1,2 @@
+Calibration fit, reversed sign rejection and SWD decoder OK
+CAN signs, capacity, unknown values and bad length OK

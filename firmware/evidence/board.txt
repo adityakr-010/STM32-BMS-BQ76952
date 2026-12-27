@@ -1,0 +1,79 @@
+R4.7 50E pin mapping, schematic equality, unchanged CAM geometry and 116 BOM references checked. Intel HEX checksums and binary equality passed.
+** Drc report for R4.kicad_pcb **
+** Created on 2026-12-27T16:00:39 **
+** Report includes: Errors, Warnings **
+
+** Found 0 DRC violations **
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Tuning profile track geometries
+
+** End of Report **
+
+ERC report (2026-12-27T16:00:58, Encoding UTF8)
+Report includes: Errors, Warnings
+
+***** Sheet /
+
+ ** ERC messages: 0  Errors 0  Warnings 0
+
+ ** Ignored checks:
+    - Global label only appears once in the schematic
+    - Four connection points are joined together
+    - SPICE model issue
+    - Assigned footprint doesn't match footprint filters
+
+J7 BAT_POS VSS
+F1 BAT_POS LINK
+F3 FUSED HEAT LINK
+Q1 CG DRAIN FUSED
+Q2 DG DRAIN PACK_POS
+J8 PACK_NEG PACK_POS
+R9 PACK_NEG VSS
+R8 VSS SRP
+R7 PACK_NEG SRN
+F5 PACK_POS ZLOAD
+D11 AUX ZLOAD
+JP2 AUX VIN
+U8 VIN VSS 3V3
+F4 B4B SEC
+J10 B4B
+F2 B4A MON
+J9 B4A
+R25 FIRE HG
+R26 VSS HG
+Q3 HG HEAT VSS
+D2 CG FUSED
+D4 DG PACK_POS
+D5 FAST DG
+R14 FAST DSG
+D10 FUSED VSS
+D9 PACK_POS PACK_NEG
+BAT_POS ['F1.1', 'J7.1']
+PACK_NEG ['D9.2', 'J8.1', 'R7.1', 'R9.1']
+FIRE ['R25.1', 'TP3.1', 'U2.22']
+ZLOAD ['D11.2', 'F5.2']
+VIN ['C29.1', 'JP2.2', 'U8.1']
+DRAIN ['Q1.2', 'Q2.2', 'TP14.1']
+PASS - targeted netlist assertions. No device behaviour inferred.
+Both AFE channel assignments verified
+SFJ-1412 (35.0, 8.5) [((33.5, 10.5), (36.5, 6.5))]
+PCB pad count 362 vias 266 VSS 179
+Front and rear mask aperture centres match 366 and 51 physical pads and holes. No via openings.
+Closed 96 x 68 mm contour. Both legends populated. Separate plated and nonplated drills including four 3.20 mm M3 clearances.
+Exported Gerber copper check at 30 pixels/mm, undrilled copper images + Excellon plated hole joins
+Plated joins: 313 Net groups: 122 split: []
+Merged nets: []
+All 358 schematic pin assignments match. All four M3 positions clear to 3.44 mm radius on plotted copper.
+Checks rasterized filled copper at pad centers. Assumes plated joins and nominal geometry. Does not verify physical fabrication, clearances, current or pin functions.
+
+6768b80415acf45aa0894db8807245a97b2155fddf8eca57331cd17b9157f46c bench.bin
+8762548dc3ca0350e77f3ab94e332de6b58de38dd65d329f329a5b9bd10073b1 bench.elf
+9ad236935794cac72239e1ae0131a7e487350b9665cbebbe10c1bfeded6776b6 bench.hex
+bc8f5f852dfc25a095ec0ec5da6a9f9a88377f753f066b51a43f196aff85ef5c monitor.bin
+7e08d0b3dcd2f228408843328de3a1949ca1f61c1c3c6879793cfd4ec73a8021 monitor.elf
+44441b16e8e170f87bb27eb6c35c2eeece6779ddab270ddf90be5091298cbf26 monitor.hex

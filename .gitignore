@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+*.o
+*.log
+*.kicad_prl
+*.lck
+*-backups/
+.history/
+.DS_Store
+Thumbs.db

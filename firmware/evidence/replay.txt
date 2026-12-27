@@ -1,0 +1,4 @@
+34 measured discharges
+  after rest                         mean error 1.88 %, worst trace 5.34 %, SOC shown in 34
+  after rest, +50 mA sensor bias     mean error 2.03 %, worst trace 5.83 %, SOC shown in 34
+  start mid-discharge, no rest       mean error 2.64 %, worst trace 7.05 %, SOC shown in 34

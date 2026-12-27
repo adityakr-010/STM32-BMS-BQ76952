@@ -1,0 +1,81 @@
+﻿References,Qty fitted (1 PCB),Qty fitted (5 PCBs),Manufacturer,MPN or specification,Value,Footprint,Assembly,Notes
+C1 C2 C3 C4 C5,5,25,Yageo,CC0805KKX7R9BB224,220n,Capacitor_SMD:C_0805_2012Metric,Front,
+C10 C14 C15 C16 C17 C18 C20 C21 C22 C23 C24 C25 C28 C31,14,70,Yageo,CC0805KKX7R9BB104,100n,Capacitor_SMD:C_0805_2012Metric,Front,
+C26 C32,2,10,Yageo,CC0805KKX7R9BB105,1u,Capacitor_SMD:C_0805_2012Metric,Front,
+C27,1,5,Yageo,CC0805KKX7R7BB475,4u7,Capacitor_SMD:C_0805_2012Metric,Front,
+C29,1,5,Yageo,CC1210KKX7R9BB475,4u7,Capacitor_SMD:C_1210_3225Metric,Front,VIN 50 V; verify effective capacitance and module input stability.
+C30,1,5,Yageo,CC1206KKX7R7BB106,10u,Capacitor_SMD:C_1206_3216Metric,Front,
+C33 C34,2,10,Yageo,CC0805JRNPO9BN270,27p,Capacitor_SMD:C_0805_2012Metric,Front,
+C6,1,5,Yageo,CC1206KKX7R9BB105,1u,Capacitor_SMD:C_1206_3216Metric,Front,
+C7,1,5,Yageo,CC0805JRNPO9BN101,100p,Capacitor_SMD:C_0805_2012Metric,Front,
+C8,1,5,Yageo,CC0805KKX7R9BB474,470n,Capacitor_SMD:C_0805_2012Metric,Front,
+C9,1,5,Yageo,CC1206KKX7R7BB475,4u7,Capacitor_SMD:C_1206_3216Metric,Front,"REG18: verify effective capacitance against TI over tolerance, temperature and bias."
+D1 D11,2,10,Diodes Incorporated,US1G-13-F,US1G,Diode_SMD:D_SMA,Front,
+D10 D9,2,10,Littelfuse,SMBJ18A,SMBJ18A,Diode_SMD:D_SMB,Front,
+D2 D4,2,10,onsemi,MMSZ5246BT1G,16V,Diode_SMD:D_SOD-123,Front,
+D3,1,5,onsemi,NUP2105LT1G,NUP2105L,Package_TO_SOT_SMD:SOT-23,Front,
+D5,1,5,Vishay,SS1H10-E3/61T,SS1H10,Diode_SMD:D_SMA,Front,
+F1,1,5,Keystone,3568-10,3568-10 / 10A,Fuse:Fuseholder_Blade_Mini_Keystone_3568,Front,
+F2 F4 F5,3,15,Littelfuse,0451001.MRL,1A 451,BMS:Fuse_Littelfuse_451,Front,
+F3,1,5,Dexerials,SFJ-1412,SFJ-1412,BMS:Dexerials_SFJ-1412,Reflow,Requires reflow. Never bridge. Automatic secondary cutoff disabled with R25 absent. Heater and fault interruption unverified.
+J1,1,5,Harwin,M20-9990545,SWD,Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical,Front,
+J2,1,5,Harwin,M20-9990245,NTC1,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,Front,
+J3,1,5,Harwin,M20-9990245,NTC2,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,Front,
+J4,1,5,JST,B3B-XH-A(LF)(SN),TAPS,Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical,Front,
+J5,1,5,Harwin,M20-9990345,CAN,Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical,Front,
+J7,1,5,Phoenix Contact,1711725,CELL,TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-3-2-5.08_1x02_P5.08mm_Horizontal,Front,J7.1 is the current-limited positive input. J7.2 is VSS. Do not connect a raw pack.
+J8,1,5,Phoenix Contact,1711725,PACK,TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-3-2-5.08_1x02_P5.08mm_Horizontal,Front,24 A nominal terminal; verify conductor termination and actual temperature rise.
+JP1,1,5,Harwin,M20-9990245,TERM,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,Front,
+JP2,1,5,Harwin,M20-9990245,RUN,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,Front,
+Q1 Q2,2,10,Texas Instruments,CSD18532KCS,CSD18532KCS,Package_TO_SOT_THT:TO-220-3_Vertical,Front,Live common-drain tabs. Keep insulated. Power interruption at full pack fault current unqualified.
+Q3,1,5,Infineon,IRLZ44NPBF,IRLZ44NPBF,Package_TO_SOT_THT:TO-220-3_Vertical,Front,
+R1 R2 R3 R4 R5,5,25,Panasonic,ERJ-P08F22R0V,22,Resistor_SMD:R_1206_3216Metric,Front,"22 ohm 1%, 0.66 W nominal high-power; same 1206 footprint. Balance duty and temperature derating still require validation."
+R10 R15 R16 R17 R18,5,25,Yageo,RC0805FR-075K1L,5k1,Resistor_SMD:R_0805_2012Metric,Front,
+R11 R13,2,10,Yageo,RC0805FR-0710ML,10M,Resistor_SMD:R_0805_2012Metric,Front,
+R12 R24 R27 R30 R31,5,25,Yageo,RC0805FR-0710KL,10k,Resistor_SMD:R_0805_2012Metric,Front,
+R14 R19 R20 R21 R22,5,25,Yageo,RC0805FR-071KL,1k,Resistor_SMD:R_0805_2012Metric,Front,Populate for evaluation.
+R25,0,0,Yageo,RC0805FR-071KL,1k,Resistor_SMD:R_0805_2012Metric,DNP,Leave unpopulated. This opens the U2 to Q3 trigger path. Independent heater cutoff requires separate qualification before assembly.
+R23,1,5,Yageo,RC0805FR-07300RL,300,Resistor_SMD:R_0805_2012Metric,Front,
+R26,1,5,Yageo,RC0805FR-07100KL,100k,Resistor_SMD:R_0805_2012Metric,Front,
+R28 R29,2,10,Yageo,RC0805FR-074K7L,4k7,Resistor_SMD:R_0805_2012Metric,Front,
+R32,1,5,Yageo,RC1206FR-07120RL,120,Resistor_SMD:R_1206_3216Metric,Front,
+R6,1,5,Yageo,RC1206FR-07100RL,100,Resistor_SMD:R_1206_3216Metric,Front,
+R8 R7,2,10,Yageo,RC0805FR-07100RL,100,Resistor_SMD:R_0805_2012Metric,Front,
+R9,1,5,Vishay,WSL25122L000FEA,2m,BMS:R_Vishay_WSL2512_2mR,Front,
+SW1,1,5,Omron,B3F-1000,WAKE,Button_Switch_THT:SW_PUSH_6mm,Front,
+TH1,1,5,Vishay,NTCS0805E3103FLT,10k NTC,Resistor_SMD:R_0805_2012Metric,Front,
+U1,1,5,Texas Instruments,BQ76952PFBR,BQ76952PFBR,Package_QFP:TQFP-48_7x7mm_P0.5mm,Front,
+U2,1,5,Texas Instruments,BQ7721605PWR,BQ7721605PWR,Package_SO:TSSOP-24_4.4x7.8mm_P0.65mm,Front,"R4.7 uses V1, V2, V3 and V16. Check thresholds and COUT on simulator before live use."
+U4,1,5,STMicroelectronics,STM32L452RET6,STM32L452RET6,Package_QFP:LQFP-64_10x10mm_P0.5mm,Front,
+U8,1,5,Murata,OKI-78SR-3.3/1.5-W36-C,OKI-78SR-3.3/1.5-W36-C,Converter_DCDC:Converter_DCDC_Murata_OKI-78SR_Vertical,Front,
+U9,1,5,Texas Instruments,TCAN3414DR,TCAN3414DR,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,Front,
+Y1,1,5,Abracon,AB-8.000MHZ-B2,8MHz,Crystal:Crystal_HC49-U_Vertical,Front,"Verify crystal load specification, ESR and startup with 27 pF capacitors."
+J9,0,0,PCB,Integral copper,B4A,BMS:SenseWire,Integral,Primary top sense via F2. Externally fused B4A only.
+J10,0,0,PCB,Integral copper,B4B,BMS:SenseWire,Integral,Secondary top sense via F4. Externally fused B4B only.
+TP1,0,0,PCB,Integral copper,CG,TestPoint:TestPoint_Pad_D1.5mm,Integral,Integral test pad. No component.
+TP2,0,0,PCB,Integral copper,DG,TestPoint:TestPoint_Pad_D1.5mm,Integral,Integral test pad. No component.
+TP3,0,0,PCB,Integral copper,FIRE,TestPoint:TestPoint_Pad_D1.5mm,Integral,Integral test pad. No component.
+TP4,0,0,PCB,Integral copper,HG,TestPoint:TestPoint_Pad_D1.5mm,Integral,Integral test pad. No component.
+TP5,0,0,PCB,Integral copper,SV,TestPoint:TestPoint_Pad_D1.5mm,Integral,Integral test pad. No component.
+TP6,0,0,PCB,Integral copper,BAT,TestPoint:TestPoint_Pad_D1.5mm,Integral,Integral test pad. No component.
+TP7,0,0,PCB,Integral copper,REG18,TestPoint:TestPoint_Pad_D1.5mm,Integral,Integral test pad. No component.
+TP8,0,0,PCB,Integral copper,3V3,TestPoint:TestPoint_Pad_D1.5mm,Integral,Integral test pad. No component.
+TP9,0,0,PCB,Integral copper,VSS,TestPoint:TestPoint_Pad_D1.5mm,Integral,Integral test pad. No component.
+TP10,0,0,PCB,Integral copper,SCL,TestPoint:TestPoint_Pad_D1.5mm,Integral,Integral test pad. No component.
+TP11,0,0,PCB,Integral copper,SDA,TestPoint:TestPoint_Pad_D1.5mm,Integral,Integral test pad. No component.
+TP12,0,0,PCB,Integral copper,ALERT,TestPoint:TestPoint_Pad_D1.5mm,Integral,Integral test pad. No component.
+TP13,0,0,PCB,Integral copper,FUSED,TestPoint:TestPoint_Pad_D1.5mm,Integral,Integral test pad. No component.
+TP14,0,0,PCB,Integral copper,DRAIN,TestPoint:TestPoint_Pad_D1.5mm,Integral,Integral test pad. No component.
+TP15,0,0,PCB,Integral copper,PACK_POS,TestPoint:TestPoint_Pad_D1.5mm,Integral,Integral test pad. No component.
+TP16,0,0,PCB,Integral copper,VC1,TestPoint:TestPoint_Pad_D1.0mm,Integral,Integral test pad. No component.
+TP17,0,0,PCB,Integral copper,VC2,TestPoint:TestPoint_Pad_D1.0mm,Integral,Integral test pad. No component.
+TP18,0,0,PCB,Integral copper,VC3,TestPoint:TestPoint_Pad_D1.0mm,Integral,Integral test pad. No component.
+TP19,0,0,PCB,Integral copper,VC16,TestPoint:TestPoint_Pad_D1.0mm,Integral,Integral test pad. No component.
+F1 insert,1,5,Littelfuse,0297010.WXNV,10A,MINI,Separate insert,Fit as designed. J7.1 limited input only. R4.5 harness incompatible.
+JP1 and JP2 caps,0,0,Harwin,M7567-05,Shorting link,Removable,Loose accessories,"Supply 2 per kit, 10 for five. Leave JP2 open with service power. JP1 only for CAN end termination."
+J2 and J3 probes,2,10,Vishay,NTCLE100E3103JB0,Cell temperature,Off board,Off board,10k at 25C; B25/85 3977 K; coating not rated electrical insulation. Use qualified insulated sensor assembly and calibrated curve.
+J4 mating housing,1,5,JST,XHP-3,3-position XH,2.5 mm,Off board / evaluation,Verify keyed orientation and strain relief.
+J4 mating contacts,3,15,JST,SXH-001T-P0.6,XH crimp contact,Wire harness,Off board / evaluation,Use correct crimp tool and wire range.
+H1–H4 hardware,4,20,Mechanical,M3 insulated standoff and fastener,M3,3.2 mm board hole,Off board / evaluation,Confirm enclosure height and clear live nodes.
+Cell 1 to 4,4,20,Samsung SDI,INR21700-50E,4S1P 4900mAh standard minimum,21700 external,Pack only / HOLD,Separate pack procurement only. No cells during bench validation. Verify lot and revision.
+Pack carrier,1,5,Mechanical,21700 insulated pack assembly,4S1P,External,Pack only / HOLD,"Max bare cell 21.25 mm diameter x 70.80 mm. Allow for insulation, sensors, interconnects and strain relief. Requalify pack and fuse protection."

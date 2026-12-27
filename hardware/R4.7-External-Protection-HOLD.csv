@@ -1,0 +1,6 @@
+﻿External protection candidates only,Qty per test rig,Part or specification,Engineering limits and open checks
+Main source fuse,1,Eaton LP-CC-10,At B4 power takeoff before two limiter banks and J7.1. 20kA at 150 Vdc. Check clearing and wiring withstand.
+Sense fuses,5,Eaton LP-CC-1/2,"Separate source fuses for B1, B2, B3, B4A and B4B. J4.1 to J4.3 correspond to B1 to B3. J9 and J10 require separate leads ahead of the main limiter. Never bridge to J7.1. Check tap drop during balancing and open-wire behavior."
+Carrier,6,Eaton CHCC1DU,"Check conductor sizes, transitions, torque, DC duty."
+Main limiter,8,Vishay LPS 800 0.47 ohm 1 percent candidate,"Two independent series sections each with four parallel elements. Acceptance envelope 0.40 to 0.54 ohm per element throughout duty. Verify sourcing, case cooling, enclosure, fault energy, no conductive bypass and inductance. Main path nominal 0.235 ohm. Static 16.8 V calculation only, up to 84 A or 168 A with one section bypassed. Does not cover alternate current paths or transients. No thermal or fuse coordination qualification."
+Harness qualification,N/A,HOLD,"Not a construction release. No bare pack. Includes no cutoff credit for R25 DNP. Verify emergency disconnect, raw branch faults, open sense leads, independent thermal and cell limits, charger backfeed, gate transients and fuse clearing before use."
