@@ -8,9 +8,6 @@ An end-to-end Battery Management System (BMS) designed for a 4S1P lithium-ion ba
 
 The firmware incorporates experimentally derived battery parameters and computationally efficient estimation algorithms suitable for resource-constrained microcontrollers.
 
-> [!WARNING]
-> **Simulator use only.** Neither firmware image is qualified for live cells. R25 is unpopulated, so the secondary protection IC cannot trigger fuse F3.
-
 [Hardware](hardware/R4/) · [Firmware](firmware/src/) · [SOC replay results](#soc-validation-results) · [Build and test](#13-build-and-testing)
 
 ## Key Features
