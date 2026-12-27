@@ -196,43 +196,13 @@ These are dataset-based replay results. The same cell population contributed to 
 
 ## 6. State of Health (SOH) Estimation
 
-**Firmware v5 can estimate SOH during discharge without waiting for a rest or requiring a fixed current.** It reports estimated capacity as a percentage of the 4,900 mAh reference. The two estimates made under load are diagnostic only. The original rested capacity remains the only learned capacity used by SOC and power calculations.
-
-| Method | When it applies | CAN source |
-|---|---|---:|
-| Rested capacity | Two 10-minute rests at least 40 SOC percentage points apart, within 24 hours at 15–35 °C | 1 |
-| Steady discharge | The v4 calibration for a sustained 4.85–4.95 A discharge from 3.95 to 3.45 V per cell | 2 |
-| Variable discharge | Current integration and online regression over a sufficiently long discharge | 3 |
-
-The [variable-current estimator](firmware/src/health.inc) integrates current over time and uses two measured Samsung 50E voltage curves to infer depth of discharge. It fits depth against discharged ampere-hours. The reciprocal of the fitted slope gives capacity in Ah. The intercept accounts for an unknown starting charge.
-
-The estimator needs at least **2.3 Ah between usable observations** and an estimated depth of discharge of 70–88% when it reports. Shallow cycles may yield no update. Charging, balancing, a fault or a current above the advisory limit interrupts learning. A previous estimate may remain visible. The [CAN protocol](firmware/docs/protocol.md) identifies the source in word 3 of frame `0x514`, with zero meaning unavailable.
+The [estimator](firmware/src/health.inc) tracks how much charge leaves the cell as its depth of discharge increases. It uses Samsung 50E voltage curves to estimate depth of discharge under changing loads and reports capacity as a percentage of 4,900 mAh. Under variable loads, it needs at least 2.3 Ah of usable discharge data and can run without a rest period.
 
 ### SOH validation
 
-The firmware was replayed on a host using Samsung 50E data from four calibration cells and two internal validation cells. Each run started with empty history. The table counts runs that produced an estimate. Errors compare the first estimate with the integrated capacity of the corresponding discharge, in percentage points (pp).
+The firmware produced an estimate on 34 of 46 [recorded discharges](firmware/evidence/results.csv) from two Samsung 50E cells. It returned no estimate at 45 °C or at 0.245 A and 10 °C. Across 20 simulations with varying current, the mean absolute error was 2.20 percentage points.
 
-| Measured discharge | v4 coverage | v5 coverage | v5 mean absolute error | Worst error |
-|---|---:|---:|---:|---:|
-| 4.9 A at 23 °C | 26/26 | 26/26 | 2.56 pp | 5.46 pp |
-| 0.245 A at 23 °C | 0/4 | 4/4 | 1.23 pp | 3.39 pp |
-| 4.9 A at 10 °C | 0/4 | 4/4 | 2.71 pp | 3.47 pp |
-| 0.245 A at 10 °C | 0/4 | 0/4 | — | — |
-| Both rates at 45 °C | 0/8 | 0/8 | — | — |
-
-The 4.9 A tests at 23 °C used the steady-current method. The variable-current method added eight estimates. At 10 °C the high-rate cells warmed into the permitted sensor range. The four slow discharges at 23 °C took 12.6–13.9 hours to produce an estimate.
-
-[![Mean absolute SOH error and coverage for measured discharges and modeled changing loads](firmware/evidence/SOH-v5.png)](firmware/evidence/SOH-v5.svg)
-
-### Changing-load simulations
-
-The pilot data lacked long, in-range variable-load discharges. Five simulated schedules reused four pairs of measured voltage curves. **v5 reported SOH in 20 of 20 simulations**, compared with zero for v4. Mean absolute error was **2.20 pp**, with a worst case of **7.46 pp**. The reference was the corresponding measured 4.9 A capacity.
-
-[![Individual absolute SOH errors for four paired checkups under each of five simulated current schedules](firmware/evidence/SOH-spread.png)](firmware/evidence/SOH-spread.svg)
-
-Repeated checkups on two development cells limit generalization. Independent physical variable-load testing remains open.
-
-[Validation method](firmware/VALIDATION.md) · [Per-run results](firmware/evidence/results.csv) · [Sensor and load stress tests](firmware/evidence/stress.csv) · [Replay code](firmware/validation/)
+[![SOH error by discharge current, temperature and simulated load profile](firmware/evidence/SOH-v5.png)](firmware/evidence/SOH-v5.svg)
 
 ## 7. State of Power (SOP) Estimation
 
@@ -381,7 +351,7 @@ The firmware test suite covers the following functions.
 
 ARM emulation is used to exercise target firmware execution and peripheral interaction without requiring a connected battery pack.
 
-Both v5 images passed [21 emulated fault scenarios and four clock tests](firmware/evidence/emulation.txt) in total. The [host comparison](firmware/evidence/summary.txt) matched v4 and v5 SOC, current and power limits, control capacity, mode, balancing and fault outputs across 190 measured and modeled runs, including calibration records.
+The firmware passed [21 emulated fault scenarios and four clock tests](firmware/evidence/emulation.txt).
 
 ### Firmware Binary Size
 
