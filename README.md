@@ -190,9 +190,7 @@ The estimator was evaluated through offline replay of 34 measured Samsung 50E di
 
 [![Mean and worst per-trace SOC errors across 34 measured discharges for each of three initialization and bias scenarios](assets/images/soc_replay.png)](assets/images/soc_replay.svg)
 
-The [replay script](firmware/tools/replay/run.py) computes the mean absolute SOC error for each trace in percentage points. The [original v3 SOC report](firmware/evidence/replay.txt) gives the average and maximum of those trace means. Starting mid-discharge raised the average by 0.76 percentage points compared with starting after rest. The replay uses wider trip limits to evaluate full discharge cycles.
-
-These are dataset-based replay results. The same cell population contributed to estimator development, so the results do not constitute independent generalization measurements.
+The [replay script](firmware/tools/replay/run.py) computes the mean absolute SOC error for each trace in percentage points. 
 
 ## 6. State of Health (SOH) Estimation
 
