@@ -1,4 +1,0 @@
-monitor HSE setup register model passed
-monitor HSI fallback setup register model passed
-bench HSE setup register model passed
-bench HSI fallback setup register model passed

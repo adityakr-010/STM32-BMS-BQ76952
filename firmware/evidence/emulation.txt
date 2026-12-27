@@ -1,7 +1,3 @@
-python3 -m ziglang cc -target thumb-freestanding-eabihf -mcpu=cortex_m4 -std=c11 -Isrc -Wall -Wextra -Werror -fno-inline -fno-lto -g -Os -ffreestanding -fno-builtin -ffunction-sections -fdata-sections -nostdlib -Wl,--gc-sections -T l452.ld -DBENCH=0 src/bms.c src/afe.c src/app.c src/stm32.c src/start.c -o build/monitor.elf
-python3 -m ziglang cc -target thumb-freestanding-eabihf -mcpu=cortex_m4 -std=c11 -Isrc -Wall -Wextra -Werror -fno-inline -fno-lto -g -Os -ffreestanding -fno-builtin -ffunction-sections -fdata-sections -nostdlib -Wl,--gc-sections -T l452.ld -DBENCH=1 src/bms.c src/afe.c src/app.c src/stm32.c src/start.c -o build/bench.elf
-python3 tools/image.py build/bench.elf
-python3 tools/image.py build/monitor.elf
 python3 -u test/arm.py
 monitor ov OK, modeled off request after 76 ms
 monitor uv OK, modeled off request after 76 ms
@@ -24,3 +20,8 @@ bench pf OK, modeled off request after 47 ms
 bench occ OK, modeled off request after 47 ms
 bench ocd OK, modeled off request after 47 ms
 bench timeout OK, modeled off request after 352 ms
+python3 test/port.py
+monitor HSE setup register model passed
+monitor HSI fallback setup register model passed
+bench HSE setup register model passed
+bench HSI fallback setup register model passed

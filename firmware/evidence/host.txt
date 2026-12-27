@@ -1,26 +1,25 @@
-cc -std=c11 -Isrc -Wall -Wextra -Werror -O2 -DBENCH=1 src/bms.c src/afe.c test/test.c -o build/test
+cc -std=c11 -Isrc -Wall -Wextra -Werror -O2 -DBENCH=1 src/bms.c src/afe.c test/test.c -lm -o build/test
 ./build/test
+Variable-load SOH, short pause, flat voltage, interrupted windows and control isolation OK
 faults, latches, 50E current cap, timing and clock rollover OK
-1h discharge SOC 100/1000
+1h discharge SOC 119/1000
 Learned capacity 4900 mAh
 SOC, SOH, SOP and step resistance OK
+Partial discharge capacity 4800 mAh
+After partial charge 4725 mAh
 single-cell balancing, physical channel 16, cooldown OK
 BQ transaction model, config corruption, NACK and interlocks OK
-cc -std=c11 -Isrc -Wall -Wextra -Werror -O2 -DBENCH=0 src/bms.c src/afe.c test/test.c -o build/test-safe
+cc -std=c11 -Isrc -Wall -Wextra -Werror -O2 -DBENCH=0 src/bms.c src/afe.c test/test.c -lm -o build/test-safe
 ./build/test-safe
+Variable-load SOH, short pause, flat voltage, interrupted windows and control isolation OK
 faults, latches, 50E current cap, timing and clock rollover OK
-1h discharge SOC 100/1000
+1h discharge SOC 119/1000
 Learned capacity 4900 mAh
 SOC, SOH, SOP and step resistance OK
+Partial discharge capacity 4800 mAh
+After partial charge 4725 mAh
 single-cell balancing, physical channel 16, cooldown OK
 BQ transaction model, config corruption, NACK and interlocks OK
 python3 test/tools_test.py
 Calibration fit, reversed sign rejection and SWD decoder OK
-cc -std=c11 -Isrc -Wall -Wextra -Werror -DBENCH=1 -O1 -g -fsanitize=undefined,address -fno-sanitize-recover=all -no-pie src/bms.c src/afe.c test/test.c -o build/sanitized
-./build/sanitized
-faults, latches, 50E current cap, timing and clock rollover OK
-1h discharge SOC 100/1000
-Learned capacity 4900 mAh
-SOC, SOH, SOP and step resistance OK
-single-cell balancing, physical channel 16, cooldown OK
-BQ transaction model, config corruption, NACK and interlocks OK
+CAN signs, capacity, unknown values and bad length OK

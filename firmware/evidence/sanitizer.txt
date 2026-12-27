@@ -1,0 +1,11 @@
+cc -std=c11 -Isrc -Wall -Wextra -Werror -DBENCH=1 -O1 -g -fsanitize=undefined,address -fno-sanitize-recover=all -no-pie src/bms.c src/afe.c test/test.c -lm -o build/sanitized
+./build/sanitized
+Variable-load SOH, short pause, flat voltage, interrupted windows and control isolation OK
+faults, latches, 50E current cap, timing and clock rollover OK
+1h discharge SOC 119/1000
+Learned capacity 4900 mAh
+SOC, SOH, SOP and step resistance OK
+Partial discharge capacity 4800 mAh
+After partial charge 4725 mAh
+single-cell balancing, physical channel 16, cooldown OK
+BQ transaction model, config corruption, NACK and interlocks OK

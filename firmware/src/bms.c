@@ -75,7 +75,11 @@ static float lowest(const Bms *b) {
     return z;
 }
 int soc_permille(const Bms *b) { return b->anchored ? (int)(1000 * lowest(b) + .5f) : -1; }
-int soh_permille(const Bms *b) { return b->h.capacity ? (int)(b->h.capacity * 1000 / DESIGN) : -1; }
+#include "health.inc"
+int soh_permille(const Bms *b) {
+    uint32_t q = reported_capacity(b);
+    return q ? (int)(q * 1000 / DESIGN) : -1;
+}
 static void zero_limits(Bms *b) {
     b->charge_ma = b->discharge_ma = b->peak_ma = 0;
     b->charge_mw = b->discharge_mw = b->peak_mw = 0;
@@ -86,6 +90,8 @@ void trip(Bms *b, uint32_t why) {
         b->h.last_fault = why;
     }
     b->faults |= why;
+    b->window = (HealthWindow){0};
+    b->steady = (SteadyWindow){0};
     b->mode = TRIPPED;
     b->mask = 0;
     b->armed = false;
@@ -164,6 +170,8 @@ static void estimate(Bms *b, const Sample *s, uint32_t dt) {
         float q = b->delta_mah / span;
         if (q >= (DESIGN / 2) && q <= (DESIGN * 1.05f)) {
             float old = b->h.capacity ? b->h.capacity : DESIGN;
+            b->health_source = 0;
+            b->loaded_mAh = 0; // a later valid rested update supersedes the volatile estimate
             b->h.capacity = (uint32_t)clamp(.75f * old + .25f * q + .5f, DESIGN / 2, DESIGN);
         }
         b->learning = false;
@@ -265,6 +273,7 @@ void step(Bms *b, const Sample *s, uint32_t now, bool start, bool stop) {
         trip(b, f);
         return;
     }
+    int prior = b->prev_i;
     estimate(b, s, dt);
     if (b->good < 3000)
         b->good += dt;
@@ -276,6 +285,13 @@ void step(Bms *b, const Sample *s, uint32_t now, bool start, bool stop) {
     }
     if (b->mode != WAIT)
         limits(b, s, cold, hot);
+    if (b->discharge_ma >= -s->ma) {
+        steady_health(b, s, dt, prior);
+        loaded_health(b, s, dt, prior);
+    } else {
+        b->window = (HealthWindow){0};
+        b->steady = (SteadyWindow){0};
+    }
     if (b->pause_ms)
         b->pause_ms = dt >= b->pause_ms ? 0 : b->pause_ms - dt;
     uint16_t want =

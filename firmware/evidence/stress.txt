@@ -1,0 +1,11 @@
+                   size  count  <lambda_0>  <lambda_1>
+simulated_test                                        
+1A                    4      4    1.972889    5.459225
+2A                    4      4    2.372889    6.659225
+3A                    4      4    2.622889    7.459225
+4A                    4      4    2.922889    8.259225
+independent_noise     4      4    2.747889    7.959225
+meter+50mA            4      4    2.629284    5.559225
+meter-50mA            4      4    3.025328    9.459225
+random                4      4    2.697889    7.759225
+short                 4      0         NaN         NaN

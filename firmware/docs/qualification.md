@@ -15,7 +15,7 @@ A fresh scan requires FULLSCAN. The host checks the 0x8007 cell mask and rotates
 | Host cell trips | ≤3000 or ≥4250 mV, spread >200 mV, stack mismatch >150 mV |
 | Host current | Above +1000 mA or below −5000 mA trips on a fresh sample |
 | Thermal | Any sensor ≤5 or ≥45 °C, also ≥40 °C with charge over 30 mA |
-| U1 voltage | Nominal CUV 3036 mV and COV 4149.2 mV |
+| U1 voltage | Nominal CUV 3036 mV and COV register code 84 (verify on hardware) |
 | U1 current | 2 mΩ nominal, OCC 4 mV, OCD1 14 mV, OCD2 16 mV. Nominal 2, 7 and 8 A respectively. SCD code 1, delay code 3. Verify thresholds, tolerances, timing and hot switching on the fixture. |
 | Balance | One cell, 30 mV spread, all ≥3800 mV and below 4220 mV, 50–800 mA charging, 15 to below 35 °C, 10 s maximum on and 20 s rest |
 | Failure handling | 350 ms maximum accepted inter-sample gap after initialization. First valid scan timeout 1.5 s. Repeated inhibition and readback after faults. |
@@ -24,8 +24,8 @@ The 2 mΩ shunt produces only 2 mV at 1 A. The hardware comparator is backup pro
 
 ## Estimators
 
-SOC starts unknown until ten minutes of rest within 30 mA with no balancing. The voltage ladder is synthetic test data. Replace REST_MV in src/profile.h with measured 50E rested voltages for 0 through 100 percent in ten percent increments. Use a consistent temperature and capacity window. The integrator uses trapezoidal current, compensated updates, estimated bleed and a quarter-error correction on later qualifying rests. Pack SOC follows the lowest cell. SOH uses learned capacity divided by 4900 mAh after a rested discharge from at least 90 percent to at most 20 percent. The resistance step estimator is a separate diagnostic. No validated impedance-based health percentage is available. RTC backup records retain learned capacity, cycle count and fault history only while the backup supply remains present. U4 VBAT shares 3V3 on this board.
-
+SOC uses a per-cell EKF until the first qualifying rest and coulomb counting with rest corrections thereafter. Rest-based learning requires a 40 percentage point swing in either direction within 24 hours at 15–35 °C. The added loaded SOH estimate is volatile and diagnostic only. See [v5 validation](../VALIDATION.md) for its operating range and the 60 s advisory SOP context. RTC history needs backup power.
+ 
 SOP uses a simple current-step resistance estimate with temperature, voltage and SOC limits. No elevated peak allowance. It is advisory and omits transient polarization, lead losses and the converter draw. No accuracy claim applies until controlled cycler tests, independent validation and sensor calibration. The simulated 3920 mA discharge result tests arithmetic alone.
 
 ## Hardware release

@@ -1,4 +1,6 @@
-# R4.7 · Samsung INR21700-50E · 4S1P
+# R4.7 · Samsung INR21700-50E · 4S1P · Firmware v5
+
+See [SOH algorithm, replay and limitations](VALIDATION.md). SOH now supports changing discharge loads without a rest or fixed-current requirement. Loaded estimates remain diagnostic only. CAN 0x514 word 3 now reports the capacity source.
 
 Prototype firmware for U4, STM32L452RET6, with the BQ76952PFBR. Use an isolated, independently current-limited cell simulator. No live-cell image is qualified. The external supervisor cannot be commissioned in software. R25 is open in this assembly, so U2 cannot fire F3.
 
@@ -43,11 +45,11 @@ These are not measurements of this pack.
 SOC: a 1RC EKF per cell until the first 10-minute rest, then current counting with rest correction.
 Current limits also fall so that a predicted 60 s adiabatic rise stays below 38 C (single-cell heat capacity).
 
-tools/replay/run.py compares SOC with 34 measured discharges (evidence/replay.txt). Those cells also guided
+tools/replay/run.py compares SOC with 34 measured discharges (v3 replay report). Those cells also guided
 the estimator choices, so this is not an independent test. Replay widens the trip limits; firmware does not.
-Files in evidence/ other than merge.txt and replay.txt describe the build from before these changes.
+The original SOC statistics belong to v3. Current evidence covers the SOH revision.
 
-## Limits and health (latest change)
+## Rest-based learning and voltage settings
 Cell overvoltage is 4.25 V in firmware and in the monitor (0x9278 = 84). Charge current limiting targets 4.2 V.
-Capacity now updates from any two 10-minute rests at least 40 % SOC apart, within 24 h and 15-35 C.
+The control capacity updates from any two 10-minute rests at least 40 % SOC apart, within 24 h and 15-35 C.
 The reference is lost on reset. Check the 4.25 V limit against your cell datasheet and hardware before use.

@@ -20,3 +20,5 @@ assert frame('can0 517#0000000024130000')['design_mAh']==4900
 assert frame('can0 512#9CFF000000000080')['ts1_dC']==-100
 assert frame('can0 512#FF') is None
 print('CAN signs, capacity, unknown values and bad length OK')
+assert frame('can0 514#0000000000000200')['soh_source']==2
+assert frame('can0 514#0000000000000300')['soh_source']==3

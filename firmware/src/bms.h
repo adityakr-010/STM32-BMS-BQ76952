@@ -31,7 +31,21 @@ typedef struct {
     uint32_t capacity, cycles_milli, events, last_fault;
 } History;
 typedef struct {
+    uint32_t elapsed, idle_ms, mAs, rem, next_mAs, count;
+    float filtered_ma, mean_x, mean_y, xx, xy, yy, first_x;
+    bool active, specialized;
+} HealthWindow;
+typedef struct {
+    uint32_t stable, duration, mAs, rem;
+    int minimum;
+    bool armed, running;
+} SteadyWindow;
+typedef struct {
     History h;
+    HealthWindow window;
+    SteadyWindow steady;
+    uint8_t health_source;
+    uint32_t loaded_mAh;
     float var[4], pol[4]; // EKF SOC variance and RC polarization voltage, mV
     float soc[4], r[4], prev_v[4], throughput, delta_mah, start_soc;
     int32_t prev_i;
@@ -46,5 +60,6 @@ typedef struct {
 void step(Bms *, const Sample *, uint32_t, bool, bool);
 void trip(Bms *, uint32_t);
 int soc_permille(const Bms *);
+uint32_t reported_capacity(const Bms *);
 int soh_permille(const Bms *);
 uint16_t select_cell(const Sample *);

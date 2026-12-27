@@ -307,7 +307,53 @@ static void driver(void) {
 #endif
     puts("BQ transaction model, config corruption, NACK and interlocks OK");
 }
+// Synthetic tracking and rejection tests. Measured replay lives in validation/.
+static void loaded_test(void) {
+    Bms b={0},anchor={0};
+    Sample s=normal();
+    const int amps[]={1000,3000,2000,4000};
+    float slow=0;
+    for (int k=0;k<44500;k++) {
+        int load=amps[(k/300)%4];
+        slow+=(load-slow)*.005f;
+        s.ma=-load;
+        // Deliberately different, linear voltage law and 20 s polarization.
+        int mv=(int)(4090.f-945.f*(k/36000.f*2.5f/4.65f)-load*.020f-slow*.016f);
+        uniform(&s,mv);
+        run(&b,&s,1);
+        if (k==10000) anchor=b;
+    }
+    assert(anchor.window.active && !reported_capacity(&anchor));
+    assert(!b.faults && b.health_source==3 && b.loaded_mAh>3500 && b.loaded_mAh<=4900 && !b.h.capacity);
+    Bms clean=b;
+    clean.loaded_mAh=0;
+    run(&clean,&s,1);
+    run(&b,&s,1);
+    assert(clean.discharge_mw==b.discharge_mw && soc_permille(&clean)==soc_permille(&b));
+    for(int k=0;k<8;k++){
+        b=anchor; s=normal(); s.ma=-2000;
+        if(k==0)s.ma=200;
+        if(k==1)s.dc[0]=360;
+        if(k==2){s.mv[0]-=40;s.stack-=40;}
+        if(k==3)s.balance=1;
+        if(k==4)s.dc[0]=s.dc[1]=140;
+        if(k==5)s.dc[2]=379;
+        if(k==6)s.ma=-5100;
+        step(&b,&s,b.now+(k==7?351:100),false,false);
+        assert(!b.window.active && !b.loaded_mAh);
+        if(k==6)assert(b.faults&OCD);
+        if(k==7)assert(b.faults&STALE);
+    }
+    b=anchor; s=normal(); run(&b,&s,600);
+    assert(b.window.active);
+    run(&b,&s,601);
+    assert(!b.window.active);
+    b=(Bms){0};s=normal();s.ma=-3000;run(&b,&s,36000);
+    assert(!reported_capacity(&b));
+    puts("Variable-load SOH, short pause, flat voltage, interrupted windows and control isolation OK");
+}
 int main(void) {
+    loaded_test();
     protections();
     estimates();
     partial_health();

@@ -1,12 +1,17 @@
 # 4S Lithium-Ion Battery Management System
 
+**Custom PCB | STM32L452 | BQ76952 | Embedded C | EKF | SOC/SOH/SOP | CAN**
+
+[![KiCad 3D render of the populated R4.7 four-layer BMS board](assets/images/pcb_render.png)](assets/images/pcb_render.png)
+
 An end-to-end Battery Management System (BMS) designed for a 4S1P lithium-ion battery pack using Samsung INR21700-50E cells. The project integrates custom PCB design, battery protection, bare-metal embedded firmware, model-based battery state estimation, predictive thermal management, cell balancing and CAN communication.
 
 The firmware incorporates experimentally derived battery parameters and computationally efficient estimation algorithms suitable for resource-constrained microcontrollers.
 
-[Hardware](hardware/R4/) · [Firmware](firmware/src/) · [SOC replay results](#soc-validation-results) · [Build and test](#13-build-and-testing)
+> [!WARNING]
+> **Simulator use only.** Neither firmware image is qualified for live cells. R25 is unpopulated, so the secondary protection IC cannot trigger fuse F3.
 
-[![KiCad 3D render of the populated R4.7 four-layer BMS board](assets/images/pcb_render.png)](assets/images/pcb_render.png)
+[Hardware](hardware/R4/) · [Firmware](firmware/src/) · [SOC replay results](#soc-validation-results) · [SOH results](#soh-validation) · [Build and test](#13-build-and-testing)
 
 ## Key Features
 
@@ -15,7 +20,7 @@ The firmware incorporates experimentally derived battery parameters and computat
 - TI BQ76952 battery monitoring and protection AFE.
 - Extended Kalman Filter (EKF) based SOC estimation.
 - Online internal resistance estimation.
-- Partial-cycle capacity learning for SOH estimation.
+- Rest-free state-of-health (SOH) estimation under variable discharge loads, with a separate rested capacity learner.
 - Predictive, thermally constrained SOP estimation.
 - Passive cell balancing.
 - Autonomous hardware protection and firmware supervisory control.
@@ -45,6 +50,7 @@ The firmware incorporates experimentally derived battery parameters and computat
 | CAN bitrate                                | 500 kbit/s           |
 | PCB dimensions                             | 96 × 68 mm           |
 | PCB stack-up                               | 4 layers             |
+| Firmware release | [v5 for R4.7](firmware/README.md) |
 | Firmware language                          | C11                  |
 
 ## 2. System Architecture
@@ -109,7 +115,7 @@ The custom PCB integrates battery monitoring, power-path control, sensing, commu
 
 Verification includes schematic-to-PCB connectivity checks, Gerber copper connectivity analysis, plated-hole connectivity and mounting-hole clearance inspection.
 
-The [board verification report](firmware/evidence/board.txt) documents design checks. Electrical performance still requires bench testing.
+The [R4.7 board verification report](firmware/evidence/board.txt) documents design checks. Electrical performance still requires bench testing.
 
 ## 4. Embedded Firmware Architecture
 
@@ -118,6 +124,8 @@ The firmware is implemented in C11 using a modular, bare-metal architecture targ
 | Module      | Responsibility                                     |
 | ----------- | -------------------------------------------------- |
 | `bms.c`     | SOC, SOH, SOP, balancing and protection algorithms |
+| [`health.inc`](firmware/src/health.inc) | Variable-load regression and steady-current SOH calibration |
+| [`discharge.h`](firmware/src/discharge.h) | Samsung 50E voltage curves for two discharge rates |
 | `afe.c`     | BQ76952 communication and configuration            |
 | `app.c`     | Application control and supervisory logic          |
 | `stm32.c`   | Register-level MCU peripheral drivers              |
@@ -188,49 +196,49 @@ The estimator was evaluated through offline replay of 34 measured Samsung 50E di
 
 [![Mean and worst per-trace SOC errors across 34 measured discharges for each of three initialization and bias scenarios](assets/images/soc_replay.png)](assets/images/soc_replay.svg)
 
-The [replay script](firmware/tools/replay/run.py) computes the mean absolute SOC error for each trace in percentage points. The [report](firmware/evidence/replay.txt) gives the average and maximum of those trace means. Starting mid-discharge raised the average by 0.76 percentage points compared with starting after rest. The replay uses wider trip limits to evaluate full discharge cycles.
+The [replay script](firmware/tools/replay/run.py) computes the mean absolute SOC error for each trace in percentage points. The [original v3 SOC report](firmware/evidence/replay.txt) gives the average and maximum of those trace means. Starting mid-discharge raised the average by 0.76 percentage points compared with starting after rest. The replay uses wider trip limits to evaluate full discharge cycles.
 
 These are dataset-based replay results. The same cell population contributed to estimator development, so the results do not constitute independent generalization measurements.
 
 ## 6. State of Health (SOH) Estimation
 
-The firmware calculates SOH from learned capacity. It tracks internal resistance separately for power estimation.
+**Firmware v5 can estimate SOH during discharge without waiting for a rest or requiring a fixed current.** It reports estimated capacity as a percentage of the 4,900 mAh reference. The two estimates made under load are diagnostic only. The original rested capacity remains the only learned capacity used by SOC and power calculations.
 
-The implemented algorithm supports partial-cycle capacity learning during both charging and discharging, eliminating the requirement for a complete charge-discharge cycle.
+| Method | When it applies | CAN source |
+|---|---|---:|
+| Rested capacity | Two 10-minute rests at least 40 SOC percentage points apart, within 24 hours at 15–35 °C | 1 |
+| Steady discharge | The v4 calibration for a sustained 4.85–4.95 A discharge from 3.95 to 3.45 V per cell | 2 |
+| Variable discharge | Current integration and online regression over a sufficiently long discharge | 3 |
 
-### Capacity Estimation
+The [variable-current estimator](firmware/src/health.inc) integrates current over time and uses two measured Samsung 50E voltage curves to infer depth of discharge. It fits depth against discharged ampere-hours. The reciprocal of the fitted slope gives capacity in Ah. The intercept accounts for an unknown starting charge.
 
-```math
-Q_{estimated}=\frac{|\Delta Ah|}{|\Delta SOC|}
-```
+The estimator needs at least **2.3 Ah between usable observations** and an estimated depth of discharge of 70–88% when it reports. Shallow cycles may yield no update. Charging, balancing, a fault or a current above the advisory limit interrupts learning. A previous estimate may remain visible. The [CAN protocol](firmware/docs/protocol.md) identifies the source in word 3 of frame `0x514`, with zero meaning unavailable.
 
-Capacity-based SOH
+### SOH validation
 
-```math
-SOH=\frac{Q_{learned}}{Q_{reference}}\times100
-```
+The firmware was replayed on a host using Samsung 50E data from four calibration cells and two internal validation cells. Each run started with empty history. The table counts runs that produced an estimate. Errors compare the first estimate with the integrated capacity of the corresponding discharge, in percentage points (pp).
 
-The reference capacity is 4,900 mAh.
+| Measured discharge | v4 coverage | v5 coverage | v5 mean absolute error | Worst error |
+|---|---:|---:|---:|---:|
+| 4.9 A at 23 °C | 26/26 | 26/26 | 2.56 pp | 5.46 pp |
+| 0.245 A at 23 °C | 0/4 | 4/4 | 1.23 pp | 3.39 pp |
+| 4.9 A at 10 °C | 0/4 | 4/4 | 2.71 pp | 3.47 pp |
+| 0.245 A at 10 °C | 0/4 | 0/4 | — | — |
+| Both rates at 45 °C | 0/8 | 0/8 | — | — |
 
-### Capacity Learning Conditions
+The 4.9 A tests at 23 °C used the steady-current method. The variable-current method added eight estimates. At 10 °C the high-rate cells warmed into the permitted sensor range. The four slow discharges at 23 °C took 12.6–13.9 hours to produce an estimate.
 
-| Parameter                      | Requirement              |
-| ------------------------------ | ------------------------ |
-| Minimum SOC difference         | 40 percentage points     |
-| Rest duration at each endpoint | 10 minutes               |
-| Operating temperature          | 15–35°C                  |
-| Maximum learning interval      | 24 hours                 |
-| Supported operating modes      | Charging and discharging |
+[![Mean absolute SOH error and coverage for measured discharges and modeled changing loads](firmware/evidence/SOH-v5.png)](firmware/evidence/SOH-v5.svg)
 
-Internal resistance is tracked to support adaptive power estimation and battery performance monitoring.
+### Changing-load simulations
 
-Capacity learning reference information is currently volatile and is lost following an MCU reset.
+The pilot data lacked long, in-range variable-load discharges. Five simulated schedules reused four pairs of measured voltage curves. **v5 reported SOH in 20 of 20 simulations**, compared with zero for v4. Mean absolute error was **2.20 pp**, with a worst case of **7.46 pp**. The reference was the corresponding measured 4.9 A capacity.
 
-### Partial-cycle learning test
+[![Individual absolute SOH errors for four paired checkups under each of five simulated current schedules](firmware/evidence/SOH-spread.png)](firmware/evidence/SOH-spread.svg)
 
-[![Synthetic host test with a 4,900 mAh reference and learned capacities of 4,800 and 4,725 mAh](assets/images/soh_learning.png)](assets/images/soh_learning.svg)
+Repeated checkups on two development cells limit generalization. Independent physical variable-load testing remains open.
 
-The [host test](firmware/test/test.c) simulates 1,800 mAh over a 40-point SOC change, giving a capacity estimate of 4,500 mAh. Each accepted update gives the new estimate 25% weight. Starting from 4,900 mAh, the result moves to 4,800 mAh after discharge and 4,725 mAh after recharge. These steps illustrate how the filter responds to synthetic inputs.
+[Validation method](firmware/VALIDATION.md) · [Per-run results](firmware/evidence/results.csv) · [Sensor and load stress tests](firmware/evidence/stress.csv) · [Replay code](firmware/validation/)
 
 ## 7. State of Power (SOP) Estimation
 
@@ -365,7 +373,7 @@ Python utilities are provided for CAN frame decoding and telemetry analysis.
 The firmware test suite covers the following functions.
 
 - SOC estimation.
-- SOH capacity learning during partial charging and discharging.
+- SOH learning under changing loads, interrupted windows and rested partial cycles.
 - SOP current limiting.
 - Fault detection and latching.
 - Cell-balancing control and cooldown.
@@ -379,14 +387,14 @@ The firmware test suite covers the following functions.
 
 ARM emulation is used to exercise target firmware execution and peripheral interaction without requiring a connected battery pack.
 
-The repository includes ARM emulation tests and associated verification evidence. Some included evidence predates the latest estimator revision.
+Both v5 images passed [21 emulated fault scenarios and four clock tests](firmware/evidence/emulation.txt) in total. The [host comparison](firmware/evidence/summary.txt) matched v4 and v5 SOC, current and power limits, control capacity, mode, balancing and fault outputs across 190 measured and modeled runs, including calibration records.
 
 ### Firmware Binary Size
 
 | Firmware image   |   Binary size |
 | ---------------- | ------------: |
-| Monitor firmware | **13.38 KiB** |
-| Bench firmware   | **13.65 KiB** |
+| Monitor firmware | **15.71 KiB** |
+| Bench firmware   | **15.97 KiB** |
 
 The firmware maintains a compact executable footprint while implementing battery estimation, protection and communication functions.
 
@@ -398,6 +406,7 @@ The firmware maintains a compact executable footprint while implementing battery
 | [firmware/src](firmware/src/) | Embedded C, peripheral drivers and calibration tables |
 | [firmware/test](firmware/test/) | Host tests, ARM emulation and peripheral models |
 | [firmware/tools](firmware/tools/) | Calibration, CAN decoding, replay and SOP sweeps |
+| [firmware/validation](firmware/validation/) | SOH calibration, replay, stress tests and plots |
 | [firmware/evidence](firmware/evidence/) | Test logs, replay summary and sweep data |
 | [firmware/docs](firmware/docs/) | Protocol and engineering notes |
 | [assets/images](assets/images/) | PCB views, system architecture and plots |
@@ -459,9 +468,9 @@ make emulate
 ## 14. Limitations and Future Work
 
 - Independent SOC validation across additional cells and operating profiles.
-- Experimental verification of SOH capacity estimation and SOP prediction.
+- Independent variable-load cell tests for SOH and experimental verification of SOP predictions.
 - Pack-level thermal characterization.
-- Persistent storage of learned battery parameters.
+- Persistent storage and freshness tracking for estimates made under load.
 - Hardware cold-start and power-supply verification.
 - Secondary fuse-trigger protection qualification.
 - Verification of overvoltage thresholds against cell specifications and hardware measurement tolerances.

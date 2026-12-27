@@ -1,0 +1,4 @@
+python3 -m ziglang cc -target thumb-freestanding-eabihf -mcpu=cortex_m4 -std=c11 -Isrc -Wall -Wextra -Werror -fno-inline -fno-lto -g -Os -ffreestanding -fno-builtin -ffunction-sections -fdata-sections -nostdlib -Wl,--gc-sections -T l452.ld -DBENCH=0 src/bms.c src/afe.c src/app.c src/stm32.c src/start.c -o build/monitor.elf
+python3 -m ziglang cc -target thumb-freestanding-eabihf -mcpu=cortex_m4 -std=c11 -Isrc -Wall -Wextra -Werror -fno-inline -fno-lto -g -Os -ffreestanding -fno-builtin -ffunction-sections -fdata-sections -nostdlib -Wl,--gc-sections -T l452.ld -DBENCH=1 src/bms.c src/afe.c src/app.c src/stm32.c src/start.c -o build/bench.elf
+python3 tools/image.py build/bench.elf
+python3 tools/image.py build/monitor.elf

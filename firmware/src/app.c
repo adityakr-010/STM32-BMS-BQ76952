@@ -37,7 +37,7 @@ static void serial(void) {
         field(s.dc[i]);
     field(soc_permille(&b));
     field(soh_permille(&b));
-    field(b.h.capacity);
+    field(reported_capacity(&b));
     field(b.charge_ma);
     field(b.discharge_ma);
     field(b.peak_ma);
@@ -71,8 +71,8 @@ static void report(void) {
     frame(0x512, s.dc[0], s.dc[1], s.dc[2], s.balance);
     frame(0x513, b.mode, b.faults, s.fets, s.alarm);
     delay_ms(2);
-    frame(0x514, b.charge_ma, b.discharge_ma, b.peak_ma, 0);
-    frame(0x515, b.charge_mw / 100, b.discharge_mw / 100, b.peak_mw / 100, b.h.capacity);
+    frame(0x514, b.charge_ma, b.discharge_ma, b.peak_ma, b.loaded_mAh ? b.health_source : (b.h.capacity ? 1 : 0));
+    frame(0x515, b.charge_mw / 100, b.discharge_mw / 100, b.peak_mw / 100, reported_capacity(&b));
     delay_ms(2);
     frame(0x516, s.safety, s.safety >> 16, s.pf, s.pf >> 16);
     frame(0x517,failed_reg, b.can_drop, DESIGN, BENCH);

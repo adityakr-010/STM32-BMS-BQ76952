@@ -8,7 +8,7 @@ CAN frames are standard 11-bit identifiers with DLC 8. Each payload is four litt
 | 0x511 | Stack mV | Signed current mA | SOC permille | SOH permille |
 | 0x512 | TS1 signed d°C | TS3 signed d°C | HDQ signed d°C | U1 balance mask |
 | 0x513 | State | Fault mask | FET status | Alarm snapshot |
-| 0x514 | Charge mA | Discharge mA | Peak cap mA | Reserved zero |
+| 0x514 | Charge mA | Discharge mA | Peak cap mA | SOH source (0 unknown, 1 rest, 2 v4 fixed load, 3 v5 variable load) |
 | 0x515 | Charge 0.1 W | Discharge 0.1 W | Peak cap 0.1 W | Learned mAh |
 | 0x516 | Safety A and B | Safety C | PF A and B | PF C and D |
 | 0x517 | Last failed register | CAN enqueue drops low word | Design mAh | Bench build flag |
@@ -37,3 +37,7 @@ State codes are 0 WAIT, 1 READY, 2 ACTIVE and 3 TRIPPED. The debug variable stat
 
 SWD memory log reports a CSV header at startup. Time is unsigned milliseconds presented as signed 32-bit decimal. The reg column is the decimal address or command of the last configuration failure. Safety and PF bytes are packed least significant byte first. SWD memory log reports mW, equivalent milli-cycles, event count, first cause of the last trip, CAN enqueue failures, estimated resistance in 0.1 mΩ per cell and the sampled active-low alert assertion. The status snapshot can predate shutdown. 0x513 reports U1 command state and conveys no secondary latch feedback.
 Frame 0x518 reports estimated milliohms multiplied by 10. The initial 50 mΩ is a model seed. Ignore it as a fault-current bound. The peak fields cannot exceed the continuous limits. 0x8000 in the fault mask is reserved for startup.
+
+## v5 health reporting
+
+The last 16-bit word of 0x514 identifies the last SOH source. 0 means unavailable, 1 rested, 2 v4 steady-current calibration, 3 variable-current regression. The latter two use volatile state. They do not set the capacity used by the power or SOC algorithms. Interruptions erase the incomplete fit, not a completed result. A reported estimate may therefore be old. A reset clears loaded estimates. Only a valid retained rested capacity can be restored. No timestamp or confidence value is encoded.

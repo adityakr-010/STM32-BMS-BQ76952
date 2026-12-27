@@ -1,0 +1,52 @@
+fit
+                          size  count  <lambda_0>  <lambda_1>
+version kind        temp                                     
+v4      fast        23.0     8      0         NaN         NaN
+        light       23.0     8      0         NaN         NaN
+        measured_22 10.0     8      0         NaN         NaN
+                    23.0    44     44    0.780773    3.408063
+                    45.0     8      0         NaN         NaN
+        measured_32 10.0     8      0         NaN         NaN
+                    23.0     8      0         NaN         NaN
+                    45.0     8      0         NaN         NaN
+        mid         23.0     8      0         NaN         NaN
+        pauses      23.0     8      0         NaN         NaN
+        steps       23.0     8      0         NaN         NaN
+v5      fast        23.0     8      8    1.476931    6.508063
+        light       23.0     8      8    1.116414    4.808063
+        measured_22 10.0     8      8    3.201249    6.075363
+                    23.0    44     44    0.780773    3.408063
+                    45.0     8      0         NaN         NaN
+        measured_32 10.0     8      0         NaN         NaN
+                    23.0     8      8    0.932235    3.022612
+                    45.0     8      0         NaN         NaN
+        mid         23.0     8      8    1.202323    4.908063
+        pauses      23.0     8      8    1.451931    6.208063
+        steps       23.0     8      8    1.439823    6.308063
+val
+                          size  count  <lambda_0>  <lambda_1>
+version kind        temp                                     
+v4      fast        23.0     4      0         NaN         NaN
+        light       23.0     4      0         NaN         NaN
+        measured_22 10.0     4      0         NaN         NaN
+                    23.0    26     26    2.559722    5.459225
+                    45.0     4      0         NaN         NaN
+        measured_32 10.0     4      0         NaN         NaN
+                    23.0     4      0         NaN         NaN
+                    45.0     4      0         NaN         NaN
+        mid         23.0     4      0         NaN         NaN
+        pauses      23.0     4      0         NaN         NaN
+        steps       23.0     4      0         NaN         NaN
+v5      fast        23.0     4      4    2.547889    7.159225
+        light       23.0     4      4    1.872889    5.159225
+        measured_22 10.0     4      4    2.712666    3.468801
+                    23.0    26     26    2.559722    5.459225
+                    45.0     4      0         NaN         NaN
+        measured_32 10.0     4      0         NaN         NaN
+                    23.0     4      4    1.228873    3.388884
+                    45.0     4      0         NaN         NaN
+        mid         23.0     4      4    1.422889    3.859225
+        pauses      23.0     4      4    2.522889    7.259225
+        steps       23.0     4      4    2.647889    7.459225
+Control, SOC, SOP, mode, mask and fault regression matched on 190 records.
+Slow discharge vs same-checkup 1C capacity, pp 1.625328317702067

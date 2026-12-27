@@ -5,7 +5,7 @@ labels=[
 'stack_mV current_mA soc_ppt soh_ppt',
 'ts1_dC ts3_dC fet_dC balance_mask',
 'state faults fet_status alarm',
-'charge_mA discharge_mA peak_mA reserved',
+'charge_mA discharge_mA peak_mA soh_source',
 'charge_dW discharge_dW peak_dW learned_mAh',
 'safety_ab safety_c pf_ab pf_cd',
 'failed_register can_drops_mod65536 design_mAh bench',
